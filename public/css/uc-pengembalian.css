@@ -1,0 +1,40 @@
+/* Use case 4 — Pengembalian: tabel inspeksi + struk, aksen rose */
+
+.inspeksi { display: grid; gap: .6rem; margin-top: .6rem; }
+.ins-row { display: grid; grid-template-columns: minmax(180px, 1.4fr) auto auto auto; gap: .75rem 1rem; align-items: center; padding: .75rem .85rem; border-radius: 14px; border: 1.5px solid var(--pasir-200); background: #fff; }
+.ins-row.masalah { border-color: #fda4af; background: linear-gradient(90deg, #fff1f2, #fff 50%); }
+.ins-alat { display: flex; gap: .65rem; align-items: center; }
+.ins-emoji { font-size: 1.8rem; width: 46px; height: 46px; display: grid; place-items: center; background: var(--accent-soft); border-radius: 12px; }
+.ins-ctl label, .ins-biaya label { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-500); margin-bottom: .2rem; }
+.step { display: inline-flex; align-items: center; border: 1.5px solid var(--pasir-300); border-radius: 11px; overflow: hidden; background: #fff; }
+.step button { width: 34px; height: 36px; border: 0; background: var(--pasir-100); font-size: 1.1rem; font-weight: 800; cursor: pointer; color: var(--ink-700); }
+.step button:hover { background: var(--pasir-200); }
+.step input { width: 46px; height: 36px; border: 0; text-align: center; font: 800 1.05rem var(--font-display); font-variant-numeric: tabular-nums; }
+.step.rusak input { color: var(--accent); }
+.ins-out { display: flex; gap: .35rem; }
+.pill { display: inline-flex; align-items: center; gap: .2rem; min-width: 34px; justify-content: center; padding: .2rem .5rem; border-radius: 999px; font-size: .82rem; background: var(--pasir-100); color: var(--ink-500); }
+.pill.ok { background: #dcfce7; color: #166534; }
+.pill.rusak { background: #ffe4e6; color: #be123c; }
+.pill.hilang { background: #fef3c7; color: #92400e; }
+.ins-biaya { grid-column: 1 / -1; display: grid; grid-template-columns: 220px 1fr; gap: .5rem; align-items: end; padding-top: .5rem; border-top: 1px dashed #fecdd3; }
+.ins-biaya[hidden] { display: none; }
+.ins-biaya label { grid-column: 1 / -1; margin: 0; }
+.input-mini { padding: .45rem .6rem; font-size: .85rem; }
+@media (max-width: 760px) {
+  .ins-row { grid-template-columns: 1fr 1fr; }
+  .ins-alat { grid-column: 1 / -1; }
+  .ins-biaya { grid-template-columns: 1fr; }
+}
+
+.struk-rose { background: #fff; border: 1.5px solid #fecdd3; border-radius: 18px; padding: 1.1rem; box-shadow: 0 20px 40px -30px var(--accent); position: relative; }
+.struk-rose::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; border-radius: 18px 18px 0 0; background: repeating-linear-gradient(90deg, var(--accent) 0 14px, var(--accent-2) 14px 28px); }
+.d-step { display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: start; padding: .55rem .6rem; border-radius: 12px; background: var(--pasir-50); margin-top: .5rem; }
+.d-step.alert-d { background: #fff1f2; }
+.selisih { margin: .5rem 0 0; padding: .6rem; border-radius: 12px; border: 1.5px dashed #fb7185; display: grid; gap: .45rem; }
+.selisih[hidden], .bayar[hidden] { display: none; }
+.ringkas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: .75rem; }
+.ringkas div { text-align: center; padding: .5rem .3rem; border-radius: 12px; background: var(--pasir-50); }
+.ringkas span { display: block; font-size: .7rem; font-weight: 800; text-transform: uppercase; color: var(--ink-500); }
+.ringkas b { font: 850 1.35rem var(--font-display); }
+.total-rose { font: 900 1.5rem var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.bayar { margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed #fecdd3; display: grid; gap: .3rem; }

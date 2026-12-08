@@ -1,0 +1,81 @@
+/* =========================================================================
+   Viewer activity diagram (dipakai di /alur dan modal "Lihat Diagram Alur")
+   ========================================================================= */
+
+.dv { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 360px; overflow: hidden; background: #121212; }
+.dv-toolbar { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; padding: .5rem .6rem; background: #0c1811; border-bottom: 1px solid #24382b; }
+.dv-btn { background: #1c2d22; color: #e6f4e7; border: 1px solid #2f4a38; border-radius: 8px; padding: .32rem .62rem; font: 700 .8rem var(--font, sans-serif); cursor: pointer; }
+.dv-btn:hover { background: #27412f; }
+.dv-btn.dv-play { background: #a3e635; color: #0a1c12; border-color: #84cc16; }
+.dv-btn.dv-play.on { background: #f43f5e; color: #fff; border-color: #be123c; }
+.dv-select { background: #1c2d22; color: #e6f4e7; border: 1px solid #2f4a38; border-radius: 8px; padding: .3rem .4rem; font: 600 .8rem var(--font, sans-serif); }
+.dv-speed { width: 90px; accent-color: #a3e635; }
+.dv-info { margin-left: auto; color: #9fb8a6; font-size: .78rem; font-weight: 600; }
+.dv-stage { position: relative; flex: 1; min-height: 0; cursor: grab; touch-action: none; }
+.dv-stage.dragging { cursor: grabbing; }
+.dv-svg { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
+
+.dv-node .dv-shape { transition: stroke .2s, stroke-width .2s; }
+.dv-node.dv-visited .dv-shape { stroke: #a3e635; }
+.dv-edge.dv-walked path { stroke: #a3e635; }
+.dv-node.dv-active .dv-shape {
+  stroke: #bef264 !important; stroke-width: 5 !important;
+  filter: drop-shadow(0 0 10px rgba(190, 242, 100, .95));
+  animation: dv-pulse 1.4s ease-in-out infinite;
+}
+.dv-edge.dv-active path { stroke: #bef264; stroke-width: 3; }
+.dv-node.dv-current .dv-shape {
+  stroke: #fde047 !important; stroke-width: 5 !important;
+  filter: drop-shadow(0 0 12px rgba(253, 224, 71, .95));
+}
+.dv-token { fill: #fde047; stroke: #0a1c12; stroke-width: 3; filter: drop-shadow(0 0 6px #fde047); pointer-events: none; }
+@keyframes dv-pulse { 50% { filter: drop-shadow(0 0 2px rgba(190, 242, 100, .35)); } }
+@media (prefers-reduced-motion: reduce) { .dv-node.dv-active .dv-shape { animation: none; } }
+
+.dv-log {
+  position: absolute; left: .75rem; bottom: .75rem; width: min(400px, calc(100% - 1.5rem)); max-height: 46%;
+  display: flex; flex-direction: column; background: rgba(10, 20, 14, .93); color: #e6f4e7;
+  border: 1px solid #2f4a38; border-radius: 12px; font-size: .78rem; backdrop-filter: blur(4px);
+  cursor: default;
+}
+.dv-log[hidden], .dv-choice[hidden] { display: none; }
+.dv-log-head { padding: .45rem .65rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; color: #bef264; display: flex; justify-content: space-between; align-items: center; }
+.dv-log-close { background: none; border: 0; color: #9fb8a6; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+.dv-log-list { margin: 0; padding: 0 .65rem .6rem 2rem; overflow: auto; counter-reset: langkah; list-style: none; }
+.dv-log-list li:not(.dv-log-guard):not(.dv-log-info) { counter-increment: langkah; }
+.dv-log-list li:not(.dv-log-guard):not(.dv-log-info)::before { content: counter(langkah) ". "; margin-left: -1.4rem; display: inline-block; width: 1.4rem; color: #9fb8a6; }
+.dv-log-list li { margin: .18rem 0; }
+.dv-log-node { font: 800 .68rem var(--mono, monospace); color: #0a1c12; background: #bef264; border-radius: 5px; padding: 0 .3rem; margin-right: .35rem; }
+.dv-log-guard { color: #fde047; list-style: none; margin-left: -1rem !important; }
+.dv-log-info { color: #9fb8a6; font-style: italic; list-style: none; margin-left: -1rem !important; }
+.dv-log-decision { color: #d8ccff; }
+
+.dv-choice {
+  position: absolute; left: 50%; top: .75rem; transform: translateX(-50%);
+  background: #fffdf8; color: #14201a; border-radius: 14px; padding: .75rem; min-width: 280px; max-width: calc(100% - 1.5rem);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .7); display: flex; flex-direction: column; gap: .4rem; border: 2px solid #fde047; cursor: default;
+}
+.dv-choice-q { font-weight: 800; font-size: .88rem; }
+.dv-choice-q::before { content: "◆ Decision: "; color: #7c3aed; }
+.dv-choice-btn { text-align: left; padding: .5rem .7rem; border-radius: 10px; border: 1.5px solid #d9d2bd; background: #fff; font: 700 .86rem var(--font, sans-serif); cursor: pointer; }
+.dv-choice-btn:hover { border-color: #4d7c0f; background: #f0f9dc; }
+
+.dv-legend-active { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 3px solid #bef264; box-shadow: 0 0 8px #bef264; background: #121212; vertical-align: -2px; }
+.dv-error { color: #fecdd3; padding: 2rem; text-align: center; }
+
+/* ---------- halaman /alur */
+.alur-tabs { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.alur-tab { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .9rem; border-radius: 12px; border: 1.5px solid var(--pasir-200); background: var(--kartu); font: 700 .9rem var(--font); cursor: pointer; color: var(--ink-700); }
+.alur-tab .no { font: 800 .72rem var(--mono); background: var(--pasir-100); border-radius: 6px; padding: .05rem .35rem; }
+.alur-tab[aria-selected="true"] { background: var(--hutan-900); color: #fff; border-color: var(--hutan-900); }
+.alur-tab[aria-selected="true"] .no { background: var(--lime-400); color: var(--hutan-950); }
+.alur-canvas { height: min(74vh, 760px); border-radius: 16px; overflow: hidden; border: 1px solid #1f3127; box-shadow: var(--shadow-lg); }
+.komponen-tabel td:first-child { color: var(--hutan-700); width: 56px; }
+.komponen-tabel .jumlah { font: 800 1.25rem var(--font-display); font-variant-numeric: tabular-nums; text-align: center; width: 80px; }
+.komponen-tabel .nol { color: var(--ink-400); }
+.komponen-tabel .contoh { font-size: .82rem; color: var(--ink-700); }
+.komponen-tabel .contoh span { display: inline-block; background: var(--pasir-100); border-radius: 6px; padding: .05rem .4rem; margin: .1rem .2rem .1rem 0; }
+.ringkasan-tabel th, .ringkasan-tabel td { text-align: center; }
+.ringkasan-tabel th:first-child, .ringkasan-tabel td:first-child { text-align: left; }
+.ringkasan-tabel tr { cursor: pointer; }
+.ringkasan-tabel tr.aktif td { background: var(--lime-100); font-weight: 700; }

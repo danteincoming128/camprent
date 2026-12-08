@@ -1,0 +1,100 @@
+/* Use case 5 — Pelaporan: dashboard bergaya data-engineering, aksen indigo */
+
+.dash { border-radius: 22px; overflow: hidden; background: #0f1033; color: #dfe3ff; box-shadow: var(--shadow-lg); border: 1px solid #2a2d6b;
+  background-image: linear-gradient(rgba(129,140,248,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(129,140,248,.05) 1px, transparent 1px);
+  background-size: 28px 28px; }
+.dash-bar { display: flex; flex-wrap: wrap; gap: .9rem 1.25rem; align-items: center; padding: 1rem 1.1rem; background: rgba(10, 11, 40, .85); border-bottom: 1px solid #2a2d6b; }
+.seg-label { font: 700 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8b91d9; margin-right: .3rem; }
+.seg { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; }
+.seg label { cursor: pointer; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: inline-block; padding: .42rem .8rem; border-radius: 9px; border: 1px solid #353a86; color: #c7ccff; font: 700 .85rem var(--font); }
+.seg input:checked + span { background: #6366f1; border-color: #818cf8; color: #fff; box-shadow: 0 0 18px -4px #818cf8; }
+.seg input:focus-visible + span { outline: 2px solid #a5b4fc; }
+.periode { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.dash-input { background: #16184a; border: 1px solid #353a86; color: #fff; border-radius: 9px; padding: .38rem .5rem; font: 600 .85rem var(--mono); color-scheme: dark; }
+.preset { display: flex; gap: .2rem; }
+.preset button { background: transparent; border: 1px dashed #4b51a8; color: #a5b4fc; border-radius: 8px; padding: .3rem .5rem; font: 700 .72rem var(--mono); cursor: pointer; }
+.preset button:hover { background: #1e2160; }
+.btn-run { margin-left: auto; background: #a3e635; color: #0f1033; --b: #84cc16; font-family: var(--mono); }
+
+.pipeline { display: flex; align-items: stretch; gap: .4rem; padding: .8rem 1.1rem; overflow-x: auto; border-bottom: 1px solid #2a2d6b; }
+.stage { flex: 1; min-width: 170px; display: flex; gap: .6rem; align-items: center; padding: .55rem .7rem; border-radius: 12px; background: #15174a; border: 1px solid #2a2d6b; }
+.stage strong { display: block; font: 800 .82rem var(--mono); letter-spacing: .04em; color: #fff; }
+.stage small { display: block; color: #9aa0e6; font-size: .74rem; }
+.lamp { flex: none; width: 11px; height: 11px; border-radius: 50%; background: #3b3f7a; }
+.stage.ok .lamp { background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+.stage.warn .lamp { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+.stage.block .lamp { background: #f43f5e; box-shadow: 0 0 10px #f43f5e; }
+.pipe-arrow { align-self: center; color: #4b51a8; font-weight: 900; }
+
+.dash-body { padding: 1.1rem; }
+.dash-empty { text-align: center; padding: 3rem 1rem; color: #b8bdf5; }
+.dash-empty h2 { color: #fff; }
+.dash-empty a { color: #a3e635; }
+.dash-empty .big { font: 300 4rem/1 var(--mono); color: #6366f1; }
+.dash-empty.warn .big { color: #fbbf24; }
+.laporan-judul h2 { color: #fff; margin: .1rem 0; }
+.laporan-judul { margin-bottom: 1rem; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .6rem; }
+.kpi { padding: .85rem .9rem; border-radius: 14px; background: linear-gradient(160deg, #1b1e5c, #131546); border: 1px solid #2f3380; position: relative; overflow: hidden; }
+.kpi::after { content: ""; position: absolute; right: -20px; bottom: -30px; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, rgba(129,140,248,.25), transparent 70%); }
+.kpi-label { font: 700 .68rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8b91d9; }
+.kpi-value { font: 850 1.45rem var(--font-display); color: #fff; margin-top: .25rem; font-variant-numeric: tabular-nums; }
+.kpi-hint { font-size: .72rem; color: #a5abee; margin-top: .15rem; }
+
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: .75rem; margin-top: .9rem; }
+.panel { background: rgba(14, 15, 50, .9); border: 1px solid #2a2d6b; border-radius: 14px; padding: .75rem .85rem; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; font-weight: 750; font-size: .86rem; color: #e0e4ff; margin-bottom: .4rem; }
+.panel-head .tiny { color: #6f76c9; }
+.chart { height: 210px; position: relative; }
+.chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.chart .ax { stroke: #2f3380; }
+.chart .grid { stroke: #23265f; stroke-dasharray: 3 4; }
+.chart .lbl { fill: #8b91d9; font: 600 10px var(--mono); }
+.chart .bar { fill: url(#gradBar); }
+.chart .bar:hover, .chart .dot:hover { fill: #a3e635; }
+.chart .line { fill: none; stroke: #818cf8; stroke-width: 2.5; stroke-linejoin: round; }
+.chart .area { fill: url(#gradArea); }
+.chart .dot { fill: #c7d2fe; }
+.chart-tip { position: absolute; pointer-events: none; background: #fff; color: #1e1b4b; font: 700 .75rem var(--mono); padding: .25rem .45rem; border-radius: 7px; transform: translate(-50%, -120%); white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+
+.hbar { display: grid; gap: .45rem; margin-top: .3rem; }
+.hbar-row { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr auto; gap: .5rem; align-items: center; font-size: .8rem; }
+.hbar-label { color: #d5d9ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbar-track { height: 10px; border-radius: 6px; background: #1e2160; overflow: hidden; }
+.hbar-fill { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #6366f1, #a3e635); }
+.hbar-val { font: 700 .76rem var(--mono); color: #fff; }
+
+.data-table-wrap { max-height: 360px; overflow: auto; border-radius: 10px; border: 1px solid #23265f; }
+.data-table { width: 100%; border-collapse: collapse; font: 500 .8rem var(--mono); }
+.data-table th { position: sticky; top: 0; background: #1b1e5c; color: #a5b4fc; text-align: left; padding: .45rem .6rem; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.data-table td { padding: .4rem .6rem; border-top: 1px solid #1e2160; color: #e0e4ff; white-space: nowrap; }
+.data-table tr:nth-child(even) td { background: rgba(99, 102, 241, .05); }
+
+.qc-list { list-style: none; padding: 0; margin: 0 0 .6rem; display: grid; gap: .45rem; }
+.qc-list li { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; padding: .55rem .65rem; border-radius: 12px; font-size: .88rem; }
+.qc-list li.blokir { background: #fff1f2; border: 1px solid #fecdd3; }
+.qc-list li.info { background: #eef2ff; border: 1px solid #c7d2fe; }
+.qc-ikon { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font: 900 .8rem var(--mono); color: #fff; }
+.blokir .qc-ikon { background: #e11d48; }
+.info .qc-ikon { background: #6366f1; }
+.qc .ck { color: #166534; font-weight: 700; }
+
+/* Pemilik (read-only) */
+.inbox-item { display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: center; padding: .9rem 1rem; border-radius: 14px; background: #fff; border: 1px solid var(--pasir-200); color: inherit; }
+.inbox-item:hover { text-decoration: none; border-color: var(--accent); box-shadow: var(--shadow); }
+.inbox-item.baru { border-left: 5px solid var(--accent); background: linear-gradient(90deg, var(--accent-soft), #fff 40%); }
+.inbox-ikon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; background: var(--accent-soft); }
+.readonly-tag { font: 800 .7rem var(--mono); letter-spacing: .12em; color: #a5b4fc; border: 1px solid #4b51a8; border-radius: 6px; padding: .15rem .45rem; }
+
+@media print {
+  .dash { background: #fff !important; color: #000; box-shadow: none; border: 0; }
+  .dash-bar, .pipeline { display: none; }
+  .kpi, .panel { background: #fff !important; border-color: #bbb; }
+  .kpi-value, .laporan-judul h2, .panel-head, .data-table td, .hbar-label, .hbar-val { color: #000 !important; }
+  .kpi-label, .data-table th { color: #333 !important; background: #eee !important; }
+  .data-table-wrap { max-height: none; overflow: visible; }
+  .chart .lbl { fill: #333; }
+}

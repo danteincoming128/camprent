@@ -1,0 +1,41 @@
+/* Use case 3 — Pengambilan: checklist vertikal, aksen amber */
+
+.checklist { list-style: none; margin: 0; padding: 0; position: relative; }
+.checklist::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 4px; border-radius: 4px; background: repeating-linear-gradient(180deg, #f5d9a8 0 10px, transparent 10px 16px); }
+.ck { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: .9rem; margin-bottom: 1rem; }
+.ck-dot { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font: 900 1.1rem var(--font-display);
+  background: #fff; border: 2.5px solid #e9cf9f; color: #b98a3c; transform: rotate(-4deg); }
+.ck-body { background: var(--kartu); border: 1.5px solid var(--pasir-200); border-radius: 16px; padding: 1rem 1.1rem; box-shadow: var(--shadow-sm); }
+.ck-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.ck-head h3 { margin: 0; }
+.ck-head .node-chip { margin-left: .2rem; }
+.ck.active .ck-dot { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 0 6px var(--accent-soft); }
+.ck.active .ck-body { border-color: var(--accent-2); box-shadow: 0 16px 34px -24px var(--accent); background: linear-gradient(180deg, #fffaf0, var(--kartu) 40%); }
+.ck.done .ck-dot { background: #fbbf24; border-color: #f59e0b; color: transparent; }
+.ck.done .ck-dot::after { content: "✓"; position: absolute; color: #451a03; font-size: 1.3rem; }
+.ck.blocked .ck-dot { background: var(--danger); border-color: var(--danger); color: #fff; }
+.ck.blocked .ck-body { border-color: #fda4af; }
+.ck.locked { opacity: .55; }
+.ck.locked .ck-body { background: repeating-linear-gradient(-45deg, var(--kartu) 0 14px, #f7f3e8 14px 28px); }
+.ck-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; font-size: .9rem; }
+.ck-grid .label { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 600px) { .ck-grid { grid-template-columns: 1fr; } }
+.ck-block { margin-top: .6rem; padding: .7rem .8rem; border-radius: 12px; background: #fff7ed; border: 1.5px dashed #fb923c; font-size: .9rem; }
+.ck-ok { margin: .5rem 0 0; color: #92400e; font-weight: 650; font-size: .9rem; }
+.ck-ok::before { content: "✔ "; color: #d97706; }
+.input-sm { padding: .4rem .5rem; font-size: .88rem; }
+tr.kurang td { background: #fff1f2 !important; }
+.opsi-ganti { border: 1.5px solid #fed7aa; border-radius: 12px; padding: .6rem .8rem .7rem; background: #fffbf5; display: grid; gap: .45rem; }
+.opsi-ganti legend { font-weight: 800; padding: 0 .3rem; color: #9a3412; }
+.sub-card { padding: .8rem; border-radius: 12px; border: 1.5px solid var(--pasir-200); background: #fff; }
+.sub-card.ok { border-color: #fcd34d; }
+.sub-card.no { border-style: dashed; }
+.besar { font: 850 1.3rem var(--font-display); color: var(--accent-ink); }
+.kondisi-list { display: flex; flex-wrap: wrap; gap: .35rem; }
+.serah-ok { position: relative; padding: .8rem 1rem; border-radius: 14px; background: #fffbeb; border: 1.5px solid #fcd34d; overflow: hidden; }
+.serah-ok .cap { position: absolute; right: -6px; top: 12px; transform: rotate(-12deg); font: 900 1.1rem var(--mono); letter-spacing: .2em; color: rgba(180, 83, 9, .35); border: 3px solid rgba(180, 83, 9, .35); padding: .1rem .5rem; border-radius: 8px; }
+.tag-list { list-style: none; padding: 0; margin: 0; }
+.tag-list li { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px dashed var(--pasir-200); font-size: .9rem; }
+.jejak { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.jejak li { display: grid; grid-template-columns: auto 1fr; gap: .5rem; align-items: start; }
+.tiket { border-left: 5px solid var(--accent-2); }
